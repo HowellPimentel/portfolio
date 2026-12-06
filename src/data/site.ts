@@ -1,6 +1,5 @@
 // All site content lives here. Edit this file to change text, projects,
 // skills, experience, and links without touching any component.
-// Lines marked TODO hold placeholder details you should replace.
 
 export type Link = { label: string; href: string };
 
@@ -11,8 +10,9 @@ export type SkillGroup = {
 
 export type Project = {
   title: string;
-  problem: string;
-  result: string;
+  category: string;
+  description: string;
+  contribution: string;
   tech: string[];
   image?: { src: string; alt: string }; // file in public/, e.g. "/projects/campus.png"
   links: Link[]; // only real URLs; an empty list shows no links
@@ -25,11 +25,36 @@ export type ExperienceItem = {
   summary: string;
 };
 
+export type EducationItem = {
+  period: string;
+  degree: string;
+  institution: string;
+  summary: string;
+};
+
+export type Certificate = {
+  title: string;
+  issuer: string;
+  completed: string;
+  href: string;
+};
+
+export type FocusArea = {
+  label: string;
+  period: string;
+  heading: string;
+  summary: string;
+  details: string[];
+};
+
 export type Site = {
   name: string;
   shortName: string;
   initials: string;
   role: string;
+  location: string;
+  profileImage: { src: string; alt: string };
+  focusAreas: FocusArea[];
   valueStatement: string;
   description: string; // used for SEO and link previews
   about: [string, string];
@@ -39,6 +64,8 @@ export type Site = {
   skills: SkillGroup[];
   projects: Project[];
   experience: ExperienceItem[];
+  education: EducationItem[];
+  certificates: Certificate[];
   copyrightYear: number;
 };
 
@@ -46,95 +73,178 @@ export const site: Site = {
   name: "Howell Griff M. Pimentel",
   shortName: "Howell Pimentel",
   initials: "HP",
-  role: "IT support and network technician",
+  role: "BS Information Technology student",
+  location: "Malaybalay City, Bukidnon",
+  profileImage: {
+    src: "/howell-profile.png",
+    alt: "Howell Griff Pimentel wearing a graduation cap and gown",
+  },
+  focusAreas: [
+    {
+      label: "User support",
+      period: "Work immersion · 2023",
+      heading: "Start with the issue the person is facing.",
+      summary:
+        "Helped students, faculty, and staff troubleshoot hardware, software, and network issues.",
+      details: ["Accounts and printers", "Classroom equipment", "Basic network troubleshooting"],
+    },
+    {
+      label: "Web projects",
+      period: "Academic team projects · 2024–2025",
+      heading: "Build useful systems with a team.",
+      summary:
+        "Contributed to development work on Hanzo Cakery and SBorrowHub, two systems built around everyday workflows.",
+      details: ["Bakery orders and inventory", "Resource borrowing", "Feature implementation"],
+    },
+    {
+      label: "Coordination",
+      period: "OncoCare capstone · 2026–present",
+      heading: "Keep requirements and people in sync.",
+      summary:
+        "Support documentation and project coordination while working with the client, statistician, and other stakeholders.",
+      details: ["Technical documentation", "Requirements and deliverables", "Stakeholder coordination"],
+    },
+  ],
   valueStatement:
-    "I build small networks that stay up and fix the computers people depend on, then document every fix.",
+    "I have experience supporting users, contributing to web applications, and coordinating academic projects, and I am ready to bring that practical, collaborative approach to an IT team.",
   description:
-    "Portfolio of Howell Griff M. Pimentel, a BS Information Technology student focused on IT support, networking, and systems administration.",
+    "Portfolio of Howell Griff M. Pimentel, a fourth-year BS Information Technology student at Bukidnon State University with experience in IT support, software development, project coordination, and networking fundamentals.",
 
   about: [
-    "I am a 4th year BS Information Technology student. Outside class I build networks in Cisco Packet Tracer, run a Windows Server domain on my home lab, and repair laptops for classmates and family.",
-    "I like problems with a clear cause. A user can't print, a VLAN can't reach its gateway, a PC won't boot. I check each layer until I find the fault, fix it, and write down the steps so the next person spends five minutes on it instead of an hour.",
+    "I am a fourth-year BS Information Technology student at Bukidnon State University with experience in help desk support, software development, and academic project coordination.",
+    "My experience includes troubleshooting hardware, software, and network issues; assisting with application development and testing; and coordinating capstone documentation and project requirements with stakeholders.",
   ],
 
-  email: "you@example.com", // TODO
-  socials: [
-    { label: "GitHub", href: "https://github.com/your-handle" }, // TODO
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/your-handle" }, // TODO
-  ],
-  // cv: "/resume.pdf", // uncomment after adding public/resume.pdf
+  email: "pimentelhowell992@gmail.com",
+  socials: [{ label: "GitHub", href: "https://github.com/HowellPimentel" }],
 
   skills: [
     {
+      category: "Web development",
+      items: ["HTML", "CSS", "JavaScript", "PHP"],
+    },
+    {
+      category: "Programming",
+      items: ["Python (basic)", "Java (basic)"],
+    },
+    {
       category: "Networking",
-      items: ["TCP/IP", "Subnetting and VLSM", "VLANs and trunking", "OSPF", "DHCP and DNS", "Cisco IOS", "Packet Tracer"],
+      items: [
+        "Switching and routing fundamentals",
+        "Wireless fundamentals",
+        "Basic network troubleshooting",
+        "CCNA Switching, Routing, and Wireless Essentials coursework",
+      ],
     },
     {
-      category: "Systems",
-      items: ["Windows 10/11", "Windows Server", "Active Directory", "Group Policy", "Ubuntu Linux"],
-    },
-    {
-      category: "Support",
-      items: ["Hardware repair", "OS imaging", "Printer setup", "Ticket handling", "User documentation"],
-    },
-    {
-      category: "Tools",
-      items: ["Wireshark", "PowerShell", "Bash", "VirtualBox", "VMware", "Git"],
+      category: "IT support and tools",
+      items: [
+        "Hardware and software troubleshooting",
+        "Computer, account, and printer setup",
+        "Visual Studio Code",
+        "Git and GitHub",
+        "MongoDB and MySQL",
+        "Canva",
+      ],
     },
   ],
 
-  // TODO: replace with your real projects.
   projects: [
     {
-      title: "Three-building campus network",
-      problem:
-        "A school needed separate networks for staff, students, and computer labs without buying a router for each building.",
-      result: "12 VLANs on one routed core. Students lose access to staff hosts, and every VLAN keeps internet access.",
-      tech: ["Packet Tracer", "VLSM", "Inter-VLAN routing", "OSPF", "DHCP"],
-      links: [],
+      title: "Hanzo Cakery",
+      category: "Academic team project · Bakery management system",
+      description:
+        "A web-based bakery system for browsing products, placing and tracking orders, and managing products, inventory, customers, and orders.",
+      contribution:
+        "Contributed to product, inventory, customer, and order-management features as a development team member.",
+      tech: ["PHP", "MySQL", "HTML", "CSS", "JavaScript", "JWT", "PHPMailer"],
+      image: {
+        src: "/projects/hanzo-cakery-home.png",
+        alt: "Hanzo Cakery storefront home page",
+      },
+      links: [
+        {
+          label: "GitHub repository",
+          href: "https://github.com/HowellPimentel/hanzo-cakery",
+        },
+      ],
     },
     {
-      title: "Home lab Windows domain",
-      problem: "I wanted daily practice with the directory and policy tools that office IT teams run.",
-      result: "New domain users get mapped drives, a set wallpaper, and blocked Control Panel on first login.",
-      tech: ["Windows Server 2022", "Active Directory", "Group Policy", "VirtualBox"],
-      links: [],
-    },
-    {
-      title: "Computer lab ticketing app",
-      problem: "Broken lab PCs were reported by word of mouth and often stayed broken for weeks.",
-      result: "Used by our lab for one semester. Average time to close a ticket dropped from 9 days to 2.",
-      tech: ["PHP", "MySQL", "HTML", "CSS"],
-      links: [],
-    },
-    {
-      title: "Office uptime monitoring",
-      problem: "A six-person office learned about outages only when someone complained.",
-      result: "Email alert within 60 seconds of any switch, printer, or access point going offline.",
-      tech: ["Ubuntu Server", "SNMP", "Zabbix"],
-      links: [],
+      title: "SBorrowHub",
+      category: "Academic team project · Borrowing management system",
+      description:
+        "A web application for managing item-borrowing requests, tracking borrowed resources, and coordinating returns.",
+      contribution:
+        "Supported development tasks and implementation across system modules as a development team member.",
+      tech: [
+        "React",
+        "Tailwind CSS",
+        "Express",
+        "Node.js",
+        "MongoDB",
+        "Mongoose",
+        "Cloudinary",
+        "Google OAuth",
+      ],
+      image: {
+        src: "/projects/sborrowhub-login.png",
+        alt: "SBorrowHub sign-in screen with email, student ID, and Google sign-in options",
+      },
+      links: [
+        {
+          label: "GitHub repository",
+          href: "https://github.com/oneetnwt/SBorrowHub",
+        },
+      ],
     },
   ],
 
-  // TODO: replace with your real history. Newest first.
   experience: [
     {
-      period: "2025 to present",
-      role: "Student lab assistant",
-      org: "College of Computing, Your University",
-      summary: "Prepare 40 lab PCs before classes, reimage machines each term, and resolve student hardware reports.",
+      period: "2026–Present",
+      role: "Project Coordinator & Documentation Support",
+      org: "OncoCare Capstone Project · Bukidnon State University",
+      summary:
+        "Support project financial coordination, technical documentation, and requirements and deliverables organization. Coordinate with the client, statistician, and other stakeholders during development and evaluation.",
     },
     {
-      period: "2024",
-      role: "Freelance PC technician",
-      org: "Self-employed",
-      summary: "Cleaned, upgraded, and reinstalled Windows on more than 30 laptops for students and local families.",
+      period: "2023",
+      role: "Help Desk Support Intern — Work Immersion",
+      org: "Bukidnon State University",
+      summary:
+        "Provided hardware, software, and network troubleshooting for students, faculty, and staff. Assisted with user accounts, printers, and classroom equipment.",
     },
     {
-      period: "2023 to 2027",
-      role: "BS Information Technology",
-      org: "Your University",
-      summary: "Coursework in networking, systems administration, and databases. Capstone: add your title here.",
+      period: "2023",
+      role: "Software Development Intern — Work Immersion",
+      org: "Bukidnon State University",
+      summary:
+        "Assisted with small coding projects for research and administrative purposes, tested applications, and helped identify and resolve errors.",
+    },
+  ],
+
+  education: [
+    {
+      period: "August 2023–Expected 2027",
+      degree: "Bachelor of Science in Information Technology",
+      institution: "Bukidnon State University — College of Technologies",
+      summary: "Consistent Dean's Lister, 2024–Present.",
+    },
+  ],
+
+  certificates: [
+    {
+      title: "CCNA: Switching, Routing, and Wireless Essentials",
+      issuer: "Bukidnon State University through Cisco Networking Academy",
+      completed: "December 23, 2025",
+      href: "/certificates/ccna-switching-routing-wireless-essentials.pdf",
+    },
+    {
+      title: "Introduction to AI Literacy and Responsible Use",
+      issuer:
+        "Handog ng Pangulo Caravan: ACHIEVE-ing Future-Ready Skills through Micro-credentials",
+      completed: "September 14, 2026",
+      href: "/certificates/introduction-to-ai-literacy-responsible-use.pdf",
     },
   ],
 
@@ -146,5 +256,7 @@ export const navLinks: Link[] = [
   { label: "Skills", href: "#skills" },
   { label: "Projects", href: "#projects" },
   { label: "Experience", href: "#experience" },
+  { label: "Education", href: "#education" },
+  { label: "Certificates", href: "#certificates" },
   { label: "Contact", href: "#contact" },
 ];

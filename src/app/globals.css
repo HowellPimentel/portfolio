@@ -1,52 +1,41 @@
 @import "tailwindcss";
 
-/*
-  60-30-10 color split
-  60%  canvas   #FFFFFF  white page background
-  30%  surface  #F1F0F4  light grey section bands (surface-2 for borders)
-  10%  accent   #7C3AED  purple buttons, links, highlights only
-*/
 @theme {
-  --color-canvas: #ffffff;
-  --color-surface: #f1f0f4;
-  --color-surface-2: #dcd9e3;
-  --color-accent: #7c3aed;
-  --color-accent-soft: #6d28d9; /* darker purple: link text and button hover, AA on white and grey */
-  --color-fg: #1f1d24;
-  --color-muted: #5f5a6b;
+  --color-canvas: #f5f8f7;
+  --color-surface: #e7efee;
+  --color-surface-2: #cbd9d7;
+  --color-accent: #176b6a;
+  --color-accent-soft: #105754;
+  --color-signal: #c28d3d;
+  --color-fg: #193238;
+  --color-muted: #536a70;
 
   --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
 }
 
-/*
-  Dark mode: neutral charcoal, same 60-30-10 split
-  60%  canvas   #1C1C1E  charcoal page background
-  30%  surface  #27272A  slightly lighter charcoal bands (surface-2 for borders)
-  10%  accent   #A78BFA  purple buttons, links, highlights
-  Applies when the system prefers dark (unless the visitor chose light),
-  or when the visitor picked dark with the nav toggle.
-*/
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --color-canvas: #1c1c1e;
-    --color-surface: #27272a;
-    --color-surface-2: #3f3f46;
-    --color-accent: #a78bfa;
-    --color-accent-soft: #c4b5fd;
-    --color-fg: #f4f4f5;
-    --color-muted: #a1a1aa;
+    --color-canvas: #14262b;
+    --color-surface: #1c3439;
+    --color-surface-2: #345057;
+    --color-accent: #72c6bc;
+    --color-accent-soft: #a1e2d9;
+    --color-signal: #f2b85c;
+    --color-fg: #e8f1ef;
+    --color-muted: #b0c1c1;
     color-scheme: dark;
   }
 }
 
 :root[data-theme="dark"] {
-  --color-canvas: #1c1c1e;
-  --color-surface: #27272a;
-  --color-surface-2: #3f3f46;
-  --color-accent: #a78bfa;
-  --color-accent-soft: #c4b5fd;
-  --color-fg: #f4f4f5;
-  --color-muted: #a1a1aa;
+  --color-canvas: #14262b;
+  --color-surface: #1c3439;
+  --color-surface-2: #345057;
+  --color-accent: #72c6bc;
+  --color-accent-soft: #a1e2d9;
+  --color-signal: #f2b85c;
+  --color-fg: #e8f1ef;
+  --color-muted: #b0c1c1;
   color-scheme: dark;
 }
 
@@ -58,6 +47,11 @@ html {
 body {
   background: var(--color-canvas);
   color: var(--color-fg);
+}
+
+.profile-portrait {
+  -webkit-mask-image: radial-gradient(ellipse at 50% 42%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse at 50% 42%, #000 55%, transparent 100%);
 }
 
 ::selection {

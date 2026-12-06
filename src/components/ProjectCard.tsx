@@ -5,11 +5,15 @@ import { ProjectImage } from "./ProjectImage";
 export function ProjectCard({ project }: { project: Project }) {
   return (
     <article className="flex flex-col overflow-hidden rounded-lg border border-surface-2">
-      <ProjectImage title={project.title} image={project.image} />
+      <ProjectImage image={project.image} />
       <div className="flex flex-1 flex-col p-6">
-        <h3 className="text-xl font-semibold tracking-tight">{project.title}</h3>
-        <p className="mt-3 leading-relaxed text-muted">{project.problem}</p>
-        <p className="mt-3 leading-relaxed text-fg">{project.result}</p>
+        <p className="text-sm text-muted">{project.category}</p>
+        <h3 className="mt-2 text-xl font-semibold tracking-tight">{project.title}</h3>
+        <p className="mt-3 leading-relaxed text-muted">{project.description}</p>
+        <p className="mt-3 leading-relaxed text-fg">
+          <span className="font-medium">My contribution: </span>
+          {project.contribution}
+        </p>
         <ul className="mt-5 flex flex-wrap gap-2" aria-label="Technologies">
           {project.tech.map((t) => (
             <li key={t}>
@@ -23,6 +27,8 @@ export function ProjectCard({ project }: { project: Project }) {
               <a
                 key={l.href}
                 href={l.href}
+                target="_blank"
+                rel="noreferrer"
                 className="font-medium text-accent-soft underline underline-offset-4"
               >
                 {l.label}

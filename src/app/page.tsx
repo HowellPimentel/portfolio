@@ -1,4 +1,6 @@
 import { About } from "@/components/About";
+import { Certificates } from "@/components/Certificates";
+import { Education } from "@/components/Education";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
 import { Nav } from "@/components/Nav";
@@ -24,6 +26,8 @@ export default function Home() {
           </div>
         </Section>
         <Timeline />
+        <Education />
+        <Certificates />
       </main>
       <Footer />
     </>

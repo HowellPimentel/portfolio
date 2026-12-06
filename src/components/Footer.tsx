@@ -8,8 +8,7 @@ export function Footer() {
           Contact
         </h2>
         <p className="mt-4 max-w-xl text-lg text-muted">
-          Email me about a role, a project, or a network problem you want a second opinion on. I
-          reply within a day.
+          Get in touch about an internship, entry-level IT opportunity, or collaboration.
         </p>
         <a
           href={`mailto:${site.email}`}
@@ -20,7 +19,12 @@ export function Footer() {
         <ul className="mt-12 flex flex-wrap gap-x-8 gap-y-3">
           {site.socials.map((s) => (
             <li key={s.href}>
-              <a href={s.href} className="text-fg underline-offset-4 hover:underline">
+              <a
+                href={s.href}
+                target="_blank"
+                rel="noreferrer"
+                className="text-fg underline-offset-4 hover:underline"
+              >
                 {s.label}
               </a>
             </li>
