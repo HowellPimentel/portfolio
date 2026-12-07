@@ -54,6 +54,21 @@ body {
   mask-image: radial-gradient(ellipse at 50% 42%, #000 55%, transparent 100%);
 }
 
+@keyframes workbench-change {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.workbench-detail {
+  animation: workbench-change 220ms ease-out both;
+}
+
 ::selection {
   background: var(--color-accent);
   color: var(--color-canvas);
@@ -68,5 +83,9 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .workbench-detail {
+    animation: none;
   }
 }

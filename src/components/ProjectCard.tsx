@@ -4,7 +4,7 @@ import { ProjectImage } from "./ProjectImage";
 
 export function ProjectCard({ project }: { project: Project }) {
   return (
-    <article className="flex flex-col overflow-hidden rounded-lg border border-surface-2">
+    <article className="group flex flex-col overflow-hidden rounded-lg border border-surface-2">
       <ProjectImage image={project.image} />
       <div className="flex flex-1 flex-col p-6">
         <p className="text-sm text-muted">{project.category}</p>

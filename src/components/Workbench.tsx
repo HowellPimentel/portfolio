@@ -56,19 +56,21 @@ export function Workbench() {
           aria-atomic="true"
           className="mt-6 border-l-2 border-signal pl-4 sm:pl-5"
         >
-          <p className="text-sm font-medium text-accent-soft">{selectedArea.period}</p>
-          <h3 className="mt-2 text-2xl font-semibold leading-tight tracking-tight text-fg">
-            {selectedArea.heading}
-          </h3>
-          <p className="mt-3 leading-relaxed text-muted">{selectedArea.summary}</p>
-          <ul className="mt-5 grid gap-2 text-sm text-fg sm:grid-cols-3">
-            {selectedArea.details.map((detail) => (
-              <li key={detail} className="flex items-start gap-2">
-                <span aria-hidden="true" className="mt-1.5 size-1.5 shrink-0 bg-signal" />
-                {detail}
-              </li>
-            ))}
-          </ul>
+          <div key={selectedArea.label} className="workbench-detail">
+            <p className="text-sm font-medium text-accent-soft">{selectedArea.period}</p>
+            <h3 className="mt-2 text-2xl font-semibold leading-tight tracking-tight text-fg">
+              {selectedArea.heading}
+            </h3>
+            <p className="mt-3 leading-relaxed text-muted">{selectedArea.summary}</p>
+            <ul className="mt-5 grid gap-2 text-sm text-fg sm:grid-cols-3">
+              {selectedArea.details.map((detail) => (
+                <li key={detail} className="flex items-start gap-2">
+                  <span aria-hidden="true" className="mt-1.5 size-1.5 shrink-0 bg-signal" />
+                  {detail}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </aside>

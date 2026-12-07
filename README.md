@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Howell Pimentel — Personal Portfolio
 
-## Getting Started
+A responsive personal portfolio for Howell Griff M. Pimentel, an Information Technology student. It presents IT support experience, education, skills, certificates, and web development projects.
 
-First, run the development server:
+## Live website
+
+[https://portfolio-6fro.vercel.app/](https://portfolio-6fro.vercel.app/)
+
+## Technologies
+
+- Next.js 16 with the App Router
+- React 19
+- TypeScript
+- Tailwind CSS 4
+
+## Features
+
+- Responsive home, about, skills, projects, experience, education, certificates, and contact sections
+- Two featured projects with descriptions, technology lists, screenshots, and repository links
+- Smooth in-page navigation and a mobile menu
+- Light/dark theme toggle that saves the selected preference
+- Project image hover motion and animated work-area changes, with reduced-motion support
+- Contact form with required name, email, and message fields; submitting shows a confirmation alert. The demo does not send or store messages.
+
+## Run locally
+
+Prerequisites: Node.js and npm.
 
 ```bash
+git clone https://github.com/HowellPimentel/portfolio.git
+cd portfolio
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Run the available checks before submitting changes:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npm run build
+```
 
-## Learn More
+## Deployment
 
-To learn more about Next.js, take a look at the following resources:
+The portfolio is deployed on Vercel at the live website link above. To deploy your own copy, import the public GitHub repository into Vercel and use the default Next.js build settings.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Source repository
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+[github.com/HowellPimentel/portfolio](https://github.com/HowellPimentel/portfolio)
